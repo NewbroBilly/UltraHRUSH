@@ -4,8 +4,6 @@
 ifeq ($(strip $(DEVKITPRO)),)
 $(error "Please set DEVKITPRO in your environment")
 endif
-TOPDIR ?= $(CURDIR)
-include $(DEVKITPRO)/libnx/switch_rules
 
 TARGET      := UltraHRUSH
 BUILD       := build_switch
@@ -25,3 +23,6 @@ ASFLAGS     := -g $(ARCH)
 LDFLAGS     = -specs=$(DEVKITPRO)/libnx/switch.specs -g $(ARCH) -Wl,-Map,$(notdir $*.map)
 LIBS        := -lSDL2_mixer -lSDL2_image -lSDL2 -lnx
 LIBDIRS     := $(PORTLIBS) $(LIBNX)
+
+# Keep the devkitPro rules last: they consume TARGET, SOURCES, ROMFS and flags.
+include $(DEVKITPRO)/libnx/switch_rules
