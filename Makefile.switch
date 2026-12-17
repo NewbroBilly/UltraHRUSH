@@ -19,7 +19,7 @@ ARCH := -march=armv8-a+crc+crypto -mtune=cortex-a57 -mtp=soft -fPIE
 CFLAGS := -g -Wall -O2 -ffunction-sections -fdata-sections $(ARCH) -D__SWITCH__
 CXXFLAGS := $(CFLAGS) -std=gnu++17 -I$(DEVKITPRO)/libnx/include -I$(DEVKITPRO)/portlibs/switch/include/SDL2 -I$(DEVKITPRO)/portlibs/switch/include -I$(CURDIR)/../src
 LDFLAGS = -specs=$(DEVKITPRO)/libnx/switch.specs -g $(ARCH) -Wl,-Map,$(notdir $*.map)
-LIBS := -lSDL2_mixer -lSDL2_image -lSDL2 -lEGL -lglapi -ldrm_nouveau -lnx
+LIBS := -lSDL2_mixer -lSDL2_image -lSDL2 -lmodplug -lmpg123 -lvorbisfile -lvorbis -logg -lopusfile -lopus -lFLAC -lmikmod -lfluidsynth -lsmpeg2 -lpng -ljpeg -lwebp -ltiff -lz -lEGL -lglapi -ldrm_nouveau -lnx
 
 ifneq ($(BUILD),$(notdir $(CURDIR)))
 
