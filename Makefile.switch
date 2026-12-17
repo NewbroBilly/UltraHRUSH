@@ -17,7 +17,7 @@ APP_VERSION := 0.1.0
 
 ARCH := -march=armv8-a+crc+crypto -mtune=cortex-a57 -mtp=soft -fPIE
 CFLAGS := -g -Wall -O2 -ffunction-sections -fdata-sections $(ARCH) -D__SWITCH__
-CXXFLAGS := $(CFLAGS) -std=gnu++17
+CXXFLAGS := $(CFLAGS) -std=gnu++17 -I$(DEVKITPRO)/portlibs/switch/include/SDL2 -I$(DEVKITPRO)/portlibs/switch/include
 LDFLAGS = -specs=$(DEVKITPRO)/libnx/switch.specs -g $(ARCH) -Wl,-Map,$(notdir $*.map)
 LIBS := -lSDL2_mixer -lSDL2_image -lSDL2 -lnx
 
@@ -28,7 +28,7 @@ export OUTPUT := $(CURDIR)/$(NAME)
 export DEPSDIR := $(CURDIR)/$(BUILD)
 export LIBPATHS := $(foreach dir,$(INCS),-L$(dir)/lib) -L$(DEVKITPRO)/portlibs/switch/lib
 export VPATH := $(foreach dir,$(SRCS),$(CURDIR)/$(dir))
-export INCLUDE := $(foreach dir,$(SRCS),-I$(CURDIR)/$(dir)) -I$(CURDIR)/src $(foreach dir,$(INCS),-I$(dir)/include) -I$(DEVKITPRO)/portlibs/switch/include/SDL2 -I$(DEVKITPRO)/portlibs/switch/include
+export INCLUDE := $(foreach dir,$(SRCS),-I$(CURDIR)/$(dir)) -I$(CURDIR)/src $(foreach dir,$(INCS),-I$(dir)/include)
 export NROFLAGS += --romfsdir=$(CURDIR)/$(ROMFS)
 
 CPPFILES := $(foreach dir,$(SRCS),$(notdir $(wildcard $(dir)/*.cpp)))
