@@ -11,10 +11,11 @@ jobs:
     container: devkitpro/devkita64:latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install Switch SDL2 extensions
+      - name: Verify devkitPro toolchain and SDL2
         run: |
-          dkp-pacman -Sy --noconfirm
-          dkp-pacman -S --noconfirm switch-sdl2 switch-sdl2_image switch-sdl2_mixer
+          test -x "$DEVKITPRO/devkitA64/bin/aarch64-none-elf-g++" || command -v aarch64-none-elf-g++
+          test -d "$DEVKITPRO/portlibs/switch/include/SDL2"
+          test -f "$DEVKITPRO/portlibs/switch/lib/libSDL2.a"
       - name: Build NRO
         run: |
           make -f Makefile.switch
